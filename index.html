@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antusiasme - Website Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .wireframe-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .page {
+            background: white;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .page-header {
+            background: #666;
+            color: white;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .browser-bar {
+            background: #e0e0e0;
+            padding: 8px 15px;
+            border-bottom: 1px solid #ccc;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .content {
+            padding: 0;
+        }
+
+        /* Basic wireframe elements */
+        .box {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .placeholder {
+            background: #e0e0e0;
+            height: 20px;
+            margin-bottom: 10px;
+        }
+
+        .placeholder.small {
+            height: 12px;
+            width: 60%;
+        }
+
+        .placeholder.large {
+            height: 30px;
+        }
+
+        .placeholder.button {
+            background: #999;
+            height: 35px;
+            width: 120px;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        /* Navigation */
+        .nav {
+            padding: 15px 20px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            width: 100px;
+            height: 25px;
+            background: #999;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            width: 60px;
+            height: 15px;
+            background: #ccc;
+        }
+
+        /* Hero section */
+        .hero {
+            padding: 80px 20px;
+            text-align: center;
+            background: #f9f9f9;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .hero-title {
+            width: 400px;
+            height: 40px;
+            background: #999;
+            margin: 0 auto 20px;
+        }
+
+        .hero-subtitle {
+            width: 500px;
+            height: 20px;
+            background: #ccc;
+            margin: 0 auto 30px;
+        }
+
+        /* Grid layouts */
+        .grid {
+            display: grid;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .card {
+            padding: 20px;
+            border: 1px solid #ddd;
+            background: white;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: #ccc;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+        }
+
+        /* Form elements */
+        .form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .input {
+            width: 100%;
+            height: 40px;
+            background: white;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+        }
+
+        .textarea {
+            width: 100%;
+            height: 80px;
+            background: white;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+        }
+
+        /* Sidebar layout */
+        .layout {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .main {
+            flex: 2;
+        }
+
+        .sidebar {
+            flex: 1;
+            background: #f9f9f9;
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+
+        /* Project cards */
+        .project-card {
+            border: 1px solid #ddd;
+            background: white;
+            margin-bottom: 15px;
+        }
+
+        .project-image {
+            height: 120px;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .project-info {
+            padding: 15px;
+        }
+
+        /* Progress bar */
+        .progress {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            width: 75%;
+            height: 100%;
+            background: #999;
+        }
+
+        /* User cards */
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            background: white;
+        }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+            background: #ccc;
+            border-radius: 50%;
+        }
+
+        /* Tools grid */
+        .tools {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .tool {
+            padding: 20px;
+            border: 1px dashed #999;
+            text-align: center;
+            background: #f9f9f9;
+        }
+
+        .tool-icon {
+            width: 30px;
+            height: 30px;
+            background: #ccc;
+            margin: 0 auto 10px;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+            color: #999;
+        }
+
+        .label {
+            font-size: 10px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .stat {
+            padding: 20px;
+            border: 1px solid #ddd;
+            text-align: center;
+            background: white;
+        }
+
+        .stat-number {
+            width: 40px;
+            height: 30px;
+            background: #999;
+            margin: 0 auto 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wireframe-container">
+        
+        <!-- Homepage -->
+        <div class="page">
+            <div class="page-header">1. HOMEPAGE</div>
+            <div class="browser-bar">🌐 www.antusiasme.com</div>
+            <div class="content">
+                
+                <!-- Navigation -->
+                <div class="nav">
+                    <div class="logo"></div>
+                    <div class="nav-links">
+                        <div class="nav-link"></div>
+                        <div class="nav-link"></div>
+                        <div class="nav-link"></div>
+                        <div class="nav-link"></div>
+                    </div>
+                    <div class="placeholder button"></div>
+                </div>
+
+                <!-- Hero Section -->
+                <div class="hero">
+                    <div class="hero-title"></div>
+                    <div class="hero-subtitle"></div>
+                    <div>
+                        <div class="placeholder button"></div>
+                        <div class="placeholder button"></div>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div class="icon"></div>
+                        <div class="placeholder large"></div>
+                        <div class="placeholder"></div>
+                        <div class="placeholder small"></div>
+                    </div>
+                    <div class="card">
+                        <div class="icon"></div>
+                        <div class="placeholder large"></div>
+                        <div class="placeholder"></div>
+                        <div class="placeholder small"></div>
+                    </div>
+                    <div class="card">
+                        <div class="icon"></div>
+                        <div class="placeholder large"></div>
+                        <div class="placeholder"></div>
+                        <div class="placeholder small"></div>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div style="padding: 40px 20px; text-align: center; background: #f9f9f9; border-top: 1px solid #ddd;">
+                    <div class="placeholder large" style="width: 250px; margin: 0 auto 20px;"></div>
+                    <div class="placeholder button" style="margin: 0 auto;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-arrow">↓</div>
+
+        <!-- Creative Zone -->
+        <div class="page">
+            <div class="page-header">2. ZONA KREATIF</div>
+            <div class="browser-bar">🌐 www.antusiasme.com/zona-kreatif</div>
+            <div class="content">
+                
+                <!-- Header -->
+                <div style="padding: 40px 20px; text-align: center; background: #f9f9f9; border-bottom: 1px solid #ddd;">
+                    <div class="placeholder large" style="width: 300px; margin: 0 auto 15px;"></div>
+                    <div class="placeholder" style="width: 400px; margin: 0 auto;"></div>
+                </div>
+
+                <!-- Creative Tools -->
+                <div class="tools">
+                    <div class="tool">
+                        <div class="tool-icon"></div>
+                        <div class="label">Canvas Digital</div>
+                    </div>
+                    <div class="tool">
+                        <div class="tool-icon"></div>
+                        <div class="label">Mind Map</div>
+                    </div>
+                    <div class="tool">
+                        <div class="tool-icon"></div>
+                        <div class="label">Mood Board</div>
+                    </div>
+                    <div class="tool">
+                        <div class="tool-icon"></div>
+                        <div class="label">Playlist</div>
+                    </div>
+                </div>
+
+                <!-- Project Form -->
+                <div class="form">
+                    <div class="label">Jenis Proyek</div>
+                    <div class="input"></div>
+                    <div class="label">Deskripsi Ide</div>
+                    <div class="textarea"></div>
+                    <div class="label">Lokasi</div>
+                    <div class="input"></div>
+                    <div class="placeholder button" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-arrow">↓</div>
+
+        <!-- Community Page -->
+        <div class="page">
+            <div class="page-header">3. KOMUNITAS</div>
+            <div class="browser-bar">🌐 www.antusiasme.com/komunitas</div>
+            <div class="content">
+                
+                <div class="layout">
+                    <!-- Main Content -->
+                    <div class="main">
+                        <!-- User Discovery -->
+                        <div class="box" style="padding: 20px; margin-bottom: 30px;">
+                            <div class="placeholder large" style="width: 200px; margin-bottom: 20px;"></div>
+                            <div class="input" style="margin-bottom: 20px;"></div>
+                            
+                            <div class="user-card">
+                                <div class="avatar"></div>
+                                <div>
+                                    <div class="placeholder small" style="width: 100px; margin-bottom: 5px;"></div>
+                                    <div class="placeholder small" style="width: 80px; height: 8px;"></div>
+                                </div>
+                            </div>
+                            <div class="user-card">
+                                <div class="avatar"></div>
+                                <div>
+                                    <div class="placeholder small" style="width: 120px; margin-bottom: 5px;"></div>
+                                    <div class="placeholder small" style="width: 90px; height: 8px;"></div>
+                                </div>
+                            </div>
+                            <div class="user-card">
+                                <div class="avatar"></div>
+                                <div>
+                                    <div class="placeholder small" style="width: 80px; margin-bottom: 5px;"></div>
+                                    <div class="placeholder small" style="width: 110px; height: 8px;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Forum Diskusi -->
+                        <div class="box" style="padding: 20px;">
+                            <div class="placeholder large" style="width: 150px; margin-bottom: 20px;"></div>
+                            
+                            <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; background: white;">
+                                <div class="placeholder" style="width: 250px; margin-bottom: 8px;"></div>
+                                <div class="placeholder small" style="width: 100px; height: 8px;"></div>
+                            </div>
+                            <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; background: white;">
+                                <div class="placeholder" style="width: 200px; margin-bottom: 8px;"></div>
+                                <div class="placeholder small" style="width: 120px; height: 8px;"></div>
+                            </div>
+                            <div style="border: 1px solid #ddd; padding: 15px; background: white;">
+                                <div class="placeholder" style="width: 180px; margin-bottom: 8px;"></div>
+                                <div class="placeholder small" style="width: 90px; height: 8px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="sidebar">
+                        <div class="placeholder large" style="width: 120px; margin-bottom: 20px;"></div>
+                        
+                        <div style="background: white; border: 1px solid #ddd; padding: 15px; margin-bottom: 15px;">
+                            <div class="placeholder" style="width: 100px; margin-bottom: 10px;"></div>
+                            <div class="placeholder small"></div>
+                            <div class="placeholder small" style="width: 80%;"></div>
+                        </div>
+                        
+                        <div style="background: white; border: 1px solid #ddd; padding: 15px;">
+                            <div class="placeholder" style="width: 80px; margin-bottom: 10px;"></div>
+                            <div class="placeholder small"></div>
+                            <div class="placeholder small" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-arrow">↓</div>
+
+        <!-- Projects Gallery -->
+        <div class="page">
+            <div class="page-header">4. GALERI PROYEK</div>
+            <div class="browser-bar">🌐 www.antusiasme.com/proyek</div>
+            <div class="content">
+                
+                <!-- Filter Bar -->
+                <div style="padding: 20px; border-bottom: 1px solid #ddd; background: #f9f9f9;">
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <div class="placeholder" style="width: 60px; height: 15px; margin: 0;"></div>
+                        <div class="placeholder button" style="height: 25px; width: 60px; background: #666;"></div>
+                        <div class="placeholder button" style="height: 25px; width: 70px; background: #ccc;"></div>
+                        <div class="placeholder button" style="height: 25px; width: 50px; background: #ccc;"></div>
+                        <div class="placeholder button" style="height: 25px; width: 80px; background: #ccc;"></div>
+                    </div>
+                </div>
+
+                <!-- Project Grid -->
+                <div class="grid grid-3">
+                    <div class="project-card">
+                        <div class="project-image">Project Image</div>
+                        <div class="project-info">
+                            <div class="placeholder" style="width: 120px; margin-bottom: 8px;"></div>
+                            <div class="placeholder small"></div>
+                            <div class="placeholder small" style="width: 90%;"></div>
+                            <div style="display: flex; gap: 5px; margin-top: 10px;">
+                                <div style="width: 50px; height: 15px; background: #e0e0e0;"></div>
+                                <div style="width: 40px; height: 15px; background: #e0e0e0;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">Project Image</div>
+                        <div class="project-info">
+                            <div class="placeholder" style="width: 140px; margin-bottom: 8px;"></div>
+                            <div class="placeholder small"></div>
+                            <div class="placeholder small" style="width: 85%;"></div>
+                            <div style="display: flex; gap: 5px; margin-top: 10px;">
+                                <div style="width: 35px; height: 15px; background: #e0e0e0;"></div>
+                                <div style="width: 60px; height: 15px; background: #e0e0e0;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">Project Image</div>
+                        <div class="project-info">
+                            <div class="placeholder" style="width: 100px; margin-bottom: 8px;"></div>
+                            <div class="placeholder small"></div>
+                            <div class="placeholder small" style="width: 95%;"></div>
+                            <div style="display: flex; gap: 5px; margin-top: 10px;">
+                                <div style="width: 55px; height: 15px; background: #e0e0e0;"></div>
+                                <div style="width: 45px; height: 15px; background: #e0e0e0;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">Project Image</div>
+                        <div class="project-info">
+                            <div class="placeholder" style="width: 160px; margin-bottom: 8px;"></div>
+                            <div class="placeholder small"></div>
+                            <div class="placeholder small" style="width: 80%;"></div>
+                            <div style="display: flex; gap: 5px; margin-top: 10px;">
+                                <div style="width: 70px; height: 15px; background: #e0e0e0;"></div>
+                                <div style="width: 30px; height: 15px; background: #e0e0e0;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">Project Image</div>
+                        <div class="project-info">
+                            <div class="placeholder" style="width: 110px; margin-bottom: 8px;"></div>
+                            <div class="placeholder small"></div>
+                            <div class="placeholder small" style="width: 88%;"></div>
+                            <div style="display: flex; gap: 5px; margin-top: 10px;">
+                                <div style="width: 40px; height: 15px; background: #e0e0e0;"></div>
+                                <div style="width: 65px; height: 15px; background: #e0e0e0;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">Project Image</div>
+                        <div class="project-info">
+                            <div class="placeholder" style="width: 130px; margin-bottom: 8px;"></div>
+                            <div class="placeholder small"></div>
+                            <div class="placeholder small" style="width: 92%;"></div>
+                            <div style="display: flex; gap: 5px; margin-top: 10px;">
+                                <div style="width: 48px; height: 15px; background: #e0e0e0;"></div>
+                                <div style="width: 52px; height: 15px; background: #e0e0e0;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-arrow">↓</div>
+
+        <!-- User Dashboard -->
+        <div class="page">
+            <div class="page-header">5. DASHBOARD PENGGUNA</div>
+            <div class="browser-bar">🌐 www.antusiasme.com/dashboard</div>
+            <div class="content">
+                
+                <div class="layout">
+                    <!-- Main Dashboard -->
+                    <div class="main">
+                        <div style="padding: 20px; border-bottom: 1px solid #ddd;">
+                            <div class="placeholder large" style="width: 200px; margin-bottom: 20px;"></div>
+                        </div>
+
+                        <!-- Progress Section -->
+                        <div style="padding: 20px;">
+                            <div class="placeholder" style="width: 150px; margin-bottom: 10px;"></div>
+                            <div class="progress">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #999;">
+                                <span>Pemula</span>
+                                <span>Kreatif</span>
+                                <span>Inspirator</span>
+                                <span>Master</span>
+                            </div>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-number"></div>
+                                <div class="placeholder small" style="width: 80px; margin: 0 auto;"></div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number"></div>
+                                <div class="placeholder small" style="width: 70px; margin: 0 auto;"></div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number"></div>
+                                <div class="placeholder small" style="width: 90px; margin: 0 auto;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activities -->
+                        <div style="padding: 20px;">
+                            <div class="placeholder" style="width: 120px; margin-bottom: 15px;"></div>
+                            
+                            <div class="user-card">
+                                <div class="avatar" style="border-radius: 4px;"></div>
+                                <div>
+                                    <div class="placeholder small" style="width: 180px; margin-bottom: 5px;"></div>
+                                    <div class="placeholder small" style="width: 70px; height: 8px;"></div>
+                                </div>
+                            </div>
+                            <div class="user-card">
+                                <div class="avatar" style="border-radius: 4px;"></div>
+                                <div>
+                                    <div class="placeholder small" style="width: 200px; margin-bottom: 5px;"></div>
+                                    <div class="placeholder small" style="width: 80px; height: 8px;"></div>
+                                </div>
+                            </div>
+                            <div class="user-card">
+                                <div class="avatar" style="border-radius: 4px;"></div>
+                                <div>
+                                    <div class="placeholder small" style="width: 160px; margin-bottom: 5px;"></div>
+                                    <div class="placeholder small" style="width: 90px; height: 8px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="sidebar">
+                        <div class="placeholder" style="width: 120px; margin-bottom: 20px;"></div>
+                        
+                        <!-- Daily Challenge -->
+                        <div style="background: white; border: 1px solid #ddd; padding: 15px; margin-bottom: 15px;">
+                            <div class="placeholder small" style="width: 100px; margin-bottom: 8px;"></div>
+                            <div class="placeholder small" style="height: 8px;"></div>
+                            <div class="placeholder small" style="width: 80%; height: 8px;"></div>
+                            <div class="placeholder button" style="width: 100%; height: 25px; margin-top: 10px;"></div>
+                        </div>
+
+                        <!-- Community Event -->
+                        <div style="background: white; border: 1px solid #ddd; padding: 15px; margin-bottom: 15px;">
+                            <div class="placeholder small" style="width: 90px; margin-bottom: 8px;"></div>
+                            <div class="placeholder small" style="height: 8px;"></div>
+                            <div class="placeholder small" style="width: 85%; height: 8px;"></div>
+                            <div class="placeholder button" style="width: 100%; height: 25px; margin-top: 10px;"></div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div>
+                            <div class="placeholder small" style="width: 80px; margin-bottom: 15px;"></div>
+                            <div class="placeholder button" style="width: 100%; height: 30px; margin-bottom: 8px;"></div>
+                            <div class="placeholder button" style="width: 100%; height: 30px; margin-bottom: 8px; background: #ccc;"></div>
+                            <div class="placeholder button" style="width: 100%; height: 30px; background: #ccc;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
